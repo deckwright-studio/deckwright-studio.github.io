@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deckwright-studio.github.io/sitemap.xml

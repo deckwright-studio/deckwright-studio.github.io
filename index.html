@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deckwright Studio: presentation decks built from your material</title>
-<meta name="description" content="Presentation decks for businesses and nonprofits in the US. Five decks to open and watch.">
+<meta name="description" content="Presentation decks for businesses and nonprofits. Five decks to open and watch.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://deckwright-studio.github.io/">
 <meta property="og:title" content="Deckwright Studio: presentation decks built from your material">
-<meta property="og:description" content="Presentation decks for businesses and nonprofits in the US. Five decks to open and watch.">
+<meta property="og:description" content="Presentation decks for businesses and nonprofits. Five decks to open and watch.">
 <meta property="og:image" content="https://deckwright-studio.github.io/decks/hero.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="el5jzkasmE0zkEPDCmiqyyPN_bQ4cAHiE4ty6rQp2Q8">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('deckwright-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}}catch(e){}</script>
@@ -35,7 +36,8 @@ a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px;
   text-decoration-color:var(--underline)}
 :focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:2px}
 .deck:focus,.deck:focus-visible{outline:none}
-.page{max-width:1180px;margin:0 auto;padding:0 var(--gutter)}
+.page{max-width:1180px;margin:0 auto;padding:0 var(--gutter);
+    overflow-x:clip}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:28px 0 0}
 .mark{font:700 22px/1 "Playfair Display",Georgia,serif;letter-spacing:-.01em;color:var(--ink);
   text-decoration:none}
@@ -67,14 +69,17 @@ html{-webkit-tap-highlight-color:transparent}
   box-shadow:0 1px 2px rgba(27,27,31,.08),0 8px 24px rgba(27,27,31,.10);
 }
 .fan img{display:block;width:100%;height:100%;object-fit:cover}
-.index .lead{margin:0 0 22px}
+.index .lead{margin:22px 0 0}
+.hero h1{max-width:28ch}
 .index ul{list-style:none;margin:0;padding:0}
 .index a{display:block;padding:7px 0 7px 16px;border-left:2px solid var(--rule);
   text-decoration:none;color:var(--slate);transition:color .3s ease-out,border-color .3s ease-out}
 .index .t{display:block;font:700 clamp(19px,1.7vw,23px)/1.2 "Playfair Display",Georgia,serif}
 .index .k{display:block;font-size:15px}
 .index a.is-front{color:var(--ink);border-left-color:var(--ink)}
-@media (max-width:760px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}
+    .hero h1{text-wrap:balance}}
+@media (max-width:389px){.hero h1{font-size:9.2vw}}
 html{scroll-behavior:smooth}
 h2{font:700 clamp(28px,3vw,40px)/1.15 "Playfair Display",Georgia,serif;letter-spacing:-.015em;
   margin:0}
@@ -97,14 +102,13 @@ h2{font:700 clamp(28px,3vw,40px)/1.15 "Playfair Display",Georgia,serif;letter-sp
 .terms{color:var(--slate);margin:8px 0 0;max-width:var(--measure)}
 .contact{padding:clamp(64px,12vh,120px) 0 72px}
 .contact p{max-width:var(--measure);margin:14px 0 0;font-size:clamp(17px,1.4vw,19px)}
-.contact .reach{display:flex;flex-wrap:wrap;gap:8px 32px;margin:22px 0 0;
-  font-size:clamp(18px,1.6vw,22px)}
 footer{color:var(--slate);font-size:14px;padding:0 0 40px}
 @media (max-width:760px){.deck{grid-template-columns:1fr}.top{flex-wrap:wrap}}
 .top-right{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
 .theme{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 12px;
   border:1px solid var(--pen);border-radius:999px;background:var(--well);color:var(--ink);
-  font:700 15px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+  font:700 15px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;
+    position:relative;z-index:1}
 .theme .word{display:inline-grid;min-width:2.6em}
 .theme .word > span{grid-area:1/1}
 .theme .icon{width:18px;height:18px;overflow:visible}
@@ -139,7 +143,6 @@ a{transition:text-decoration-thickness .15s ease-out}
       linear-gradient(var(--more),var(--more)) 0 calc(round(var(--under),1px) + 1px)
         /100% 1px no-repeat}
   .top-right a{--under:1.3em}
-  .reach a{--under:1.36em}
   .mark,.index a{background:none}
   @media print{a{background:none;text-decoration:underline}}
 }
@@ -155,6 +158,38 @@ a{transition:text-decoration-thickness .15s ease-out}
   a,.play span,.theme,.theme *,html.theme-fade,html.theme-fade *{transition:none!important}
   .theme .flip{display:none}.theme.flipping .word .now{visibility:visible}}
 @media print{:root:not([data-theme=none]){--paper:#F6F6F4;--ink:#1B1B1F;--slate:#5E5E66;--rule:#DDDCD8;--pen:#8A6510;--well:#E9E8E4;--link:#1B1B1F;--underline:#F2C14E;--pill:#F2C14E;--pill-ink:#1B1B1F;--pill-hover:#E5B23A}.theme{display:none!important}}
+
+.top{align-items:center}
+.ways{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.ways a{display:inline-flex;position:relative;align-items:center;gap:8px;min-height:44px;
+  min-width:0;background:none;text-decoration:none;color:var(--ink)}
+.way-i{flex:none;width:22px;height:22px}
+.way-w{min-width:0;overflow-wrap:anywhere;text-decoration:underline;
+  text-decoration-color:var(--underline);text-decoration-thickness:1px;text-underline-offset:.2em}
+@supports (top:round(1.2em,1px)){
+  .way-w{text-decoration:none;--under:1.3em;transition:--more .18s ease-out;
+    background:linear-gradient(var(--underline),var(--underline)) 0 round(var(--under),1px)
+        /100% 1px no-repeat,
+      linear-gradient(var(--more),var(--more)) 0 calc(round(var(--under),1px) + 1px)
+        /100% 1px no-repeat}
+}
+@media (hover:hover) and (pointer:fine){.ways a:hover .way-w{--more:var(--underline)}}
+.contact .ways-end{margin:22px 0 0;font-size:clamp(18px,1.6vw,22px);gap:8px 32px}
+.ways-end .way-i{width:26px;height:26px}
+@media screen and (max-width:760px){
+    .top-right{width:100%;justify-content:space-between;column-gap:16px}
+  .ways-top{gap:0;margin-right:-10px}
+    .theme[hidden]+.ways-top{margin:0 0 0 -10px}
+  .ways-top a{width:44px;justify-content:center;gap:0}
+  .ways-top .way-i{width:24px;height:24px}
+  .ways-top .way-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+    white-space:nowrap}
+}
+@media (max-width:339px){.ways-end .way-w{background:none;text-decoration:underline;
+  text-decoration-color:var(--underline)}}
+@media print{.contact{break-inside:avoid}
+  .ways .way-w{background:none;text-decoration:underline}}
+@media (prefers-reduced-motion:reduce){.way-w{transition:none!important}}
 html[data-wheel] .fan a{visibility:hidden}
 .fan .reel,.fan .freeze,.fan .cover{position:absolute;max-width:none;display:block}
 .fan .cover{z-index:0;pointer-events:none}
@@ -181,47 +216,62 @@ html[data-hover-a] .index a{transition:color .18s ease-out,border-color .18s eas
 <div class="top-right">
 <button class="theme" type="button" data-next="dark" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><mask id="theme-cut"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="26" cy="0" r="6" fill="#000"/></mask><g mask="url(#theme-cut)"><circle class="disc" cx="12" cy="12" r="5" fill="currentColor"/></g><path class="rays" d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
 <span class="word"><span class="now">Dark</span></span></button>
-<a href="mailto:deckwright.studio@gmail.com">Write to us</a></div></header>
+<div class="ways ways-top"><a class="way-in" href="https://www.linkedin.com/in/ruslan-ushakov" target="_blank" rel="noopener" title="LinkedIn"><svg class="way-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M2 2h20v20H2z"/><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="way-w">LinkedIn</span></a>
+<a class="way-fi" href="https://www.fiverr.com/s/kX2Y1KW" target="_blank" rel="noopener" title="Fiverr"><svg class="way-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DBF73"/><path fill="#fff" transform="translate(12.3 12) scale(1.75) translate(-2.81 -11.93)" d="M.908 15.44H2.51v-3.558h1.524v3.558h1.591v-4.874H2.51v-.302c0-.332.235-.536.606-.536h.918V8.412H2.85c-1.162 0-1.943.712-1.943 1.755v.4H0v1.316h.908z"/></svg><span class="way-w">Fiverr</span></a>
+<a class="way-mail" href="mailto:deckwright.studio@gmail.com" title="Email"><svg class="way-i" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mail-top" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="20"><stop offset="0" stop-color="#E9A21B"/><stop offset="1" stop-color="#CF7306"/></linearGradient></defs><path fill="url(#mail-top)" stroke="url(#mail-top)" stroke-width="1.7" stroke-linejoin="round" d="M3.4 4.5h17.2a1.4 1.4 0 0 1 1.4 1.4v12.2a1.4 1.4 0 0 1-1.4 1.4H3.4A1.4 1.4 0 0 1 2 18.1V5.9a1.4 1.4 0 0 1 1.4-1.4z"/><path fill="#A85B04" d="M1.3 5.6 12 15.4 22.7 5.6V5H1.3z"/><path fill="#F4B92A" d="M3.4 3.65h17.2c1 0 1.8.5 2.1 1.25L12 13.7 1.3 4.9c.3-.75 1.1-1.25 2.1-1.25z"/></svg><span class="way-w">Email</span></a></div></div></header>
 <main>
 <section class="hero">
-<h1>Presentation decks built from your material</h1>
-<div class="hero-grid"><div class="fan"><a href="#margo" data-deck="margo" style="--s:0" tabindex="-1" aria-hidden="true"><img src="decks/margo.jpg" srcset="decks/margo-400.jpg 400w, decks/margo-640.jpg 640w, decks/margo-960.jpg 960w, decks/margo.jpg 1600w" sizes="(max-width: 760px) calc(56vw - 22px), (max-width: 1180px) calc(31vw - 20px), 313px" alt=""></a><a href="#ledgerline" data-deck="ledgerline" style="--s:1" tabindex="-1" aria-hidden="true"><img src="decks/ledgerline.jpg" srcset="decks/ledgerline-400.jpg 400w, decks/ledgerline-640.jpg 640w, decks/ledgerline-960.jpg 960w, decks/ledgerline.jpg 1600w" sizes="(max-width: 760px) calc(56vw - 22px), (max-width: 1180px) calc(31vw - 20px), 313px" alt=""></a><a href="#riverbend" data-deck="riverbend" style="--s:2" tabindex="-1" aria-hidden="true"><img src="decks/riverbend.jpg" srcset="decks/riverbend-400.jpg 400w, decks/riverbend-640.jpg 640w, decks/riverbend-960.jpg 960w, decks/riverbend.jpg 1600w" sizes="(max-width: 760px) calc(56vw - 22px), (max-width: 1180px) calc(31vw - 20px), 313px" alt=""></a><a href="#tallgrass" data-deck="tallgrass" style="--s:3" tabindex="-1" aria-hidden="true"><img src="decks/tallgrass.jpg" srcset="decks/tallgrass-400.jpg 400w, decks/tallgrass-640.jpg 640w, decks/tallgrass-960.jpg 960w, decks/tallgrass.jpg 1600w" sizes="(max-width: 760px) calc(56vw - 22px), (max-width: 1180px) calc(31vw - 20px), 313px" alt=""></a><a href="#deckwright" data-deck="deckwright" style="--s:4" tabindex="-1" aria-hidden="true"><img src="decks/deckwright.jpg" srcset="decks/deckwright-400.jpg 400w, decks/deckwright-640.jpg 640w, decks/deckwright-960.jpg 960w, decks/deckwright.jpg 1600w" sizes="(max-width: 760px) calc(56vw - 22px), (max-width: 1180px) calc(31vw - 20px), 313px" alt=""></a></div><div class="index"><p class="lead">
-We make presentations for businesses and nonprofits in the US, such as investor pitches,
-sales decks, reports, conference talks and course slides. If you need a different kind of
-deck, we make those too.
-Below are five of our decks. Three are samples for made-up companies, one is a real
-project, and one is about us. You can open each of them right here in your browser.</p><ul><li><a href="#deckwright" data-deck="deckwright"><span class="t">About Deckwright Studio</span><span class="k">Studio deck</span></a></li><li><a href="#tallgrass" data-deck="tallgrass"><span class="t">Tallgrass Robotics</span><span class="k">Investor pitch</span></a></li><li><a href="#riverbend" data-deck="riverbend"><span class="t">Riverbend Literacy Project</span><span class="k">Donor impact report</span></a></li><li><a href="#ledgerline" data-deck="ledgerline"><span class="t">Ledgerline</span><span class="k">Sales deck</span></a></li><li><a href="#margo" data-deck="margo"><span class="t">Land the Interview</span><span class="k">Course promo</span></a></li></ul></div></div>
+<h1>A deck you'll be proud to present, built from your notes</h1>
+<div class="hero-grid"><div class="fan"><a href="#margo" data-deck="margo" style="--s:0" tabindex="-1" aria-hidden="true"><img src="decks/margo.jpg" srcset="decks/margo-400.jpg 400w, decks/margo-640.jpg 640w, decks/margo-960.jpg 960w, decks/margo.jpg 1600w" sizes="(max-width: 760px) calc(56vw - 22px), (max-width: 1180px) calc(31vw - 20px), 313px" alt=""></a><a href="#ledgerline" data-deck="ledgerline" style="--s:1" tabindex="-1" aria-hidden="true"><img src="decks/ledgerline.jpg" srcset="decks/ledgerline-400.jpg 400w, decks/ledgerline-640.jpg 640w, decks/ledgerline-960.jpg 960w, decks/ledgerline.jpg 1600w" sizes="(max-width: 760px) calc(56vw - 22px), (max-width: 1180px) calc(31vw - 20px), 313px" alt=""></a><a href="#riverbend" data-deck="riverbend" style="--s:2" tabindex="-1" aria-hidden="true"><img src="decks/riverbend.jpg" srcset="decks/riverbend-400.jpg 400w, decks/riverbend-640.jpg 640w, decks/riverbend-960.jpg 960w, decks/riverbend.jpg 1600w" sizes="(max-width: 760px) calc(56vw - 22px), (max-width: 1180px) calc(31vw - 20px), 313px" alt=""></a><a href="#tallgrass" data-deck="tallgrass" style="--s:3" tabindex="-1" aria-hidden="true"><img src="decks/tallgrass.jpg" srcset="decks/tallgrass-400.jpg 400w, decks/tallgrass-640.jpg 640w, decks/tallgrass-960.jpg 960w, decks/tallgrass.jpg 1600w" sizes="(max-width: 760px) calc(56vw - 22px), (max-width: 1180px) calc(31vw - 20px), 313px" alt=""></a><a href="#deckwright" data-deck="deckwright" style="--s:4" tabindex="-1" aria-hidden="true"><img src="decks/deckwright.jpg" srcset="decks/deckwright-400.jpg 400w, decks/deckwright-640.jpg 640w, decks/deckwright-960.jpg 960w, decks/deckwright.jpg 1600w" sizes="(max-width: 760px) calc(56vw - 22px), (max-width: 1180px) calc(31vw - 20px), 313px" alt=""></a></div><div class="index"><ul><li><a href="#deckwright" data-deck="deckwright"><span class="t">About Deckwright Studio</span><span class="k">Studio deck</span></a></li><li><a href="#tallgrass" data-deck="tallgrass"><span class="t">Tallgrass Robotics</span><span class="k">Investor pitch</span></a></li><li><a href="#riverbend" data-deck="riverbend"><span class="t">Riverbend Literacy Project</span><span class="k">Donor impact report</span></a></li><li><a href="#ledgerline" data-deck="ledgerline"><span class="t">Ledgerline</span><span class="k">Sales deck</span></a></li><li><a href="#margo" data-deck="margo"><span class="t">Land the Interview</span><span class="k">Course promo</span></a></li></ul><p class="lead">
+You may have an investor pitch, a donor report or a conference talk coming up, and so far only
+notes, a spreadsheet or an old deck. We turn them into clear slides that get your message
+across. We send you a preview of every slide, and you tell us what to change before your final
+payment. Every number on the slides comes from your material. If your kind of presentation isn't
+mentioned here, please don't hesitate to ask.</p></div></div>
 </section>
 <section class="work">
 <h2>Decks we made</h2>
-<p>These are examples. Each client's deck gets its own colors, and its slides, charts and
-images come from that client's material.</p>
-<p>You can open the web version and the PDF of each deck right here in your browser, with
-nothing to download. Clients also get a PowerPoint file, which we don't post on this page.
-A client receives the web version as a file, and that file works without an internet
-connection.</p>
-<article class="deck" id="deckwright"><div class="frame" id="frame-deckwright"><img src="decks/deckwright.jpg" srcset="decks/deckwright-400.jpg 400w, decks/deckwright-640.jpg 640w, decks/deckwright-960.jpg 960w, decks/deckwright.jpg 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(55vw - 40px), 600px" alt="A slide from About Deckwright Studio"><button class="play" type="button" data-video="decks/deckwright.mp4" data-frame="frame-deckwright" aria-label="Play the video of About Deckwright Studio"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play the video</span></button></div><div><p class="kind">Studio deck</p><h3>About Deckwright Studio</h3><p class="what">How we work, what it costs, and how we compare with Gamma, freelancers and agencies.</p><p class="whose">Our own deck.</p><ul class="actions"><li><a href="decks/deckwright.html" target="_blank" rel="noopener">Open the web version</a></li><li><a href="decks/deckwright.pdf" target="_blank" rel="noopener">Open the PDF</a></li></ul></div></article><article class="deck" id="tallgrass"><div class="frame" id="frame-tallgrass"><img src="decks/tallgrass.jpg" srcset="decks/tallgrass-400.jpg 400w, decks/tallgrass-640.jpg 640w, decks/tallgrass-960.jpg 960w, decks/tallgrass.jpg 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(55vw - 40px), 600px" alt="A slide from Tallgrass Robotics"><button class="play" type="button" data-video="decks/tallgrass.mp4" data-frame="frame-tallgrass" aria-label="Play the video of Tallgrass Robotics"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play the video</span></button></div><div><p class="kind">Investor pitch</p><h3>Tallgrass Robotics</h3><p class="what">A Series A pitch with revenue by quarter, unit numbers and where the money goes.</p><p class="whose">Sample deck: the company and its figures are made up.</p><ul class="actions"><li><a href="decks/tallgrass.html" target="_blank" rel="noopener">Open the web version</a></li><li><a href="decks/tallgrass.pdf" target="_blank" rel="noopener">Open the PDF</a></li></ul></div></article><article class="deck" id="riverbend"><div class="frame" id="frame-riverbend"><img src="decks/riverbend.jpg" srcset="decks/riverbend-400.jpg 400w, decks/riverbend-640.jpg 640w, decks/riverbend-960.jpg 960w, decks/riverbend.jpg 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(55vw - 40px), 600px" alt="A slide from Riverbend Literacy Project"><button class="play" type="button" data-video="decks/riverbend.mp4" data-frame="frame-riverbend" aria-label="Play the video of Riverbend Literacy Project"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play the video</span></button></div><div><p class="kind">Donor impact report</p><h3>Riverbend Literacy Project</h3><p class="what">A school year of tutoring results for a donor breakfast.</p><p class="whose">Sample deck: the organization and its figures are made up.</p><ul class="actions"><li><a href="decks/riverbend.html" target="_blank" rel="noopener">Open the web version</a></li><li><a href="decks/riverbend.pdf" target="_blank" rel="noopener">Open the PDF</a></li></ul></div></article><article class="deck" id="ledgerline"><div class="frame" id="frame-ledgerline"><img src="decks/ledgerline.jpg" srcset="decks/ledgerline-400.jpg 400w, decks/ledgerline-640.jpg 640w, decks/ledgerline-960.jpg 960w, decks/ledgerline.jpg 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(55vw - 40px), 600px" alt="A slide from Ledgerline"><button class="play" type="button" data-video="decks/ledgerline.mp4" data-frame="frame-ledgerline" aria-label="Play the video of Ledgerline"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play the video</span></button></div><div><p class="kind">Sales deck</p><h3>Ledgerline</h3><p class="what">Accounts payable software, pitched to CFOs at manufacturers on a first call.</p><p class="whose">Sample deck: the company and its figures are made up.</p><ul class="actions"><li><a href="decks/ledgerline.html" target="_blank" rel="noopener">Open the web version</a></li><li><a href="decks/ledgerline.pdf" target="_blank" rel="noopener">Open the PDF</a></li></ul></div></article><article class="deck" id="margo"><div class="frame" id="frame-margo"><img src="decks/margo.jpg" srcset="decks/margo-400.jpg 400w, decks/margo-640.jpg 640w, decks/margo-960.jpg 960w, decks/margo.jpg 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(55vw - 40px), 600px" alt="A slide from Land the Interview"><button class="play" type="button" data-video="decks/margo.mp4" data-frame="frame-margo" aria-label="Play the video of Land the Interview"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play the video</span></button></div><div><p class="kind">Course promo</p><h3>Land the Interview</h3><p class="what">An English e-book for IT professionals, written by a practicing tutor.</p><p class="whose">Real project: a deck for a published e-book, shown with the author&#39;s permission.</p><ul class="actions"><li><a href="decks/margo.html" target="_blank" rel="noopener">Open the web version</a></li><li><a href="decks/margo.pdf" target="_blank" rel="noopener">Open the PDF</a></li></ul></div></article>
+<p>Here are five of our decks. Three are samples for made-up companies, one is a real project,
+and one is about us. We make many other kinds of presentations for businesses and nonprofits
+too. Each client's deck gets its own color scheme. We make its slides and charts from the text,
+numbers and images the client sends us.</p>
+<p>The decks on this page open right in your browser as a web version or a PDF, so you don't
+have to download anything. Every package includes a PowerPoint file and a PDF, but we don't post
+the PowerPoint files on this page. The web version comes with the Interactive package as a file
+that works without an internet connection and has a built-in calculator and a quick slide
+picker.</p>
+<article class="deck" id="deckwright"><div class="frame" id="frame-deckwright"><img src="decks/deckwright.jpg" srcset="decks/deckwright-400.jpg 400w, decks/deckwright-640.jpg 640w, decks/deckwright-960.jpg 960w, decks/deckwright.jpg 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(55vw - 40px), 600px" alt="A slide from About Deckwright Studio"><button class="play" type="button" data-video="decks/deckwright.mp4" data-frame="frame-deckwright" aria-label="Play the video of About Deckwright Studio"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play the video</span></button></div><div><p class="kind">Studio deck</p><h3>About Deckwright Studio</h3><p class="what">How we work, what it costs, and how we compare with Gamma, other freelancers and agencies.</p><p class="whose">Our own deck.</p><ul class="actions"><li><a href="decks/deckwright.html" target="_blank" rel="noopener">Open the web version</a></li><li><a href="decks/deckwright.pdf" target="_blank" rel="noopener">Open the PDF</a></li></ul></div></article><article class="deck" id="tallgrass"><div class="frame" id="frame-tallgrass"><img src="decks/tallgrass.jpg" srcset="decks/tallgrass-400.jpg 400w, decks/tallgrass-640.jpg 640w, decks/tallgrass-960.jpg 960w, decks/tallgrass.jpg 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(55vw - 40px), 600px" alt="A slide from Tallgrass Robotics"><button class="play" type="button" data-video="decks/tallgrass.mp4" data-frame="frame-tallgrass" aria-label="Play the video of Tallgrass Robotics"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play the video</span></button></div><div><p class="kind">Investor pitch</p><h3>Tallgrass Robotics</h3><p class="what">A Series A pitch with revenue by quarter, unit numbers and where the money goes.</p><p class="whose">Sample deck: the company and its figures are made up.</p><ul class="actions"><li><a href="decks/tallgrass.html" target="_blank" rel="noopener">Open the web version</a></li><li><a href="decks/tallgrass.pdf" target="_blank" rel="noopener">Open the PDF</a></li></ul></div></article><article class="deck" id="riverbend"><div class="frame" id="frame-riverbend"><img src="decks/riverbend.jpg" srcset="decks/riverbend-400.jpg 400w, decks/riverbend-640.jpg 640w, decks/riverbend-960.jpg 960w, decks/riverbend.jpg 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(55vw - 40px), 600px" alt="A slide from Riverbend Literacy Project"><button class="play" type="button" data-video="decks/riverbend.mp4" data-frame="frame-riverbend" aria-label="Play the video of Riverbend Literacy Project"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play the video</span></button></div><div><p class="kind">Donor impact report</p><h3>Riverbend Literacy Project</h3><p class="what">A school year of tutoring results for a donor breakfast.</p><p class="whose">Sample deck: the organization and its figures are made up.</p><ul class="actions"><li><a href="decks/riverbend.html" target="_blank" rel="noopener">Open the web version</a></li><li><a href="decks/riverbend.pdf" target="_blank" rel="noopener">Open the PDF</a></li></ul></div></article><article class="deck" id="ledgerline"><div class="frame" id="frame-ledgerline"><img src="decks/ledgerline.jpg" srcset="decks/ledgerline-400.jpg 400w, decks/ledgerline-640.jpg 640w, decks/ledgerline-960.jpg 960w, decks/ledgerline.jpg 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(55vw - 40px), 600px" alt="A slide from Ledgerline"><button class="play" type="button" data-video="decks/ledgerline.mp4" data-frame="frame-ledgerline" aria-label="Play the video of Ledgerline"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play the video</span></button></div><div><p class="kind">Sales deck</p><h3>Ledgerline</h3><p class="what">Accounts payable software, pitched to CFOs at manufacturers on a first call.</p><p class="whose">Sample deck: the company and its figures are made up.</p><ul class="actions"><li><a href="decks/ledgerline.html" target="_blank" rel="noopener">Open the web version</a></li><li><a href="decks/ledgerline.pdf" target="_blank" rel="noopener">Open the PDF</a></li></ul></div></article><article class="deck" id="margo"><div class="frame" id="frame-margo"><img src="decks/margo.jpg" srcset="decks/margo-400.jpg 400w, decks/margo-640.jpg 640w, decks/margo-960.jpg 960w, decks/margo.jpg 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(55vw - 40px), 600px" alt="A slide from Land the Interview"><button class="play" type="button" data-video="decks/margo.mp4" data-frame="frame-margo" aria-label="Play the video of Land the Interview"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play the video</span></button></div><div><p class="kind">Course promo</p><h3>Land the Interview</h3><p class="what">An English e-book for IT professionals, written by a practicing tutor.</p><p class="whose">Real project: a deck for a published e-book, shown with the author&#39;s permission.</p><ul class="actions"><li><a href="decks/margo.html" target="_blank" rel="noopener">Open the web version</a></li><li><a href="decks/margo.pdf" target="_blank" rel="noopener">Open the PDF</a></li></ul></div></article>
 </section>
 <section class="how">
 <h2>How it works</h2>
 <ol class="steps">
-<li>You send what you have: text, numbers, a logo, photos. A document or a few bullet points
-in a message is enough.</li>
-<li>We build the deck and send you a preview of every slide.</li>
-<li>You tell us what to change. Two rounds of changes are included.</li>
-<li>When you approve the preview, you get the final files.</li>
+<li>You tell us what the deck is for and about how many slides you need. We suggest a package and
+tell you the price, and you pay half of it to book the work.</li>
+<li>You send what you have: text, numbers, a logo, photos. A document or a few bullet points in a
+message is enough. If your material needs more slides than the package includes, we tell you before
+we start. You can pay for extra slides, move to a larger package or keep the deck shorter. Any
+extra cost is added to your second payment.</li>
+<li>We build the deck and send you a preview of every slide. You tell us what to change. Two or
+three rounds of changes are included, depending on the package.</li>
+<li>When you approve the preview, you pay the rest of the price. We send the final files once
+that payment arrives.</li>
 </ol>
 <p class="terms">Everything about prices, payment and timing is in our
-<a href="https://docs.google.com/document/d/13GT4up1hOH83RGvo1C5qqpwiMadLdGzvYT_05DXjWW4/view" target="_blank" rel="noopener">terms of service</a>.</p>
+<a href="https://docs.google.com/document/d/1Gi3cqiDMJjBfICqqrAetDhHU81dyh0RodjhVKuhvUog/view" target="_blank" rel="noopener">terms of service</a>.</p>
+<p class="terms">These steps and terms are for orders you place with us directly. If you order on
+Fiverr, you pay through Fiverr when you place the order, and the order follows Fiverr's rules
+and the package you choose there.</p>
 </section>
 <section class="contact">
 <h2>Want a deck like these?</h2>
-<p>Tell us what the deck is for and send what you have.
-We'll reply with the price and the next steps.</p>
-<div class="reach"><a href="mailto:deckwright.studio@gmail.com">deckwright.studio@gmail.com</a><a href="https://www.linkedin.com/in/ruslan-ushakov">LinkedIn</a></div>
+<p>Tell us what the deck is for and about how many slides you need.
+We'll suggest a package and tell you the price and the next steps.</p>
+<div class="ways ways-end reach"><a class="way-in" href="https://www.linkedin.com/in/ruslan-ushakov" target="_blank" rel="noopener" title="LinkedIn"><svg class="way-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M2 2h20v20H2z"/><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="way-w">LinkedIn</span></a>
+<a class="way-fi" href="https://www.fiverr.com/s/kX2Y1KW" target="_blank" rel="noopener" title="Fiverr"><svg class="way-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DBF73"/><path fill="#fff" transform="translate(12.3 12) scale(1.75) translate(-2.81 -11.93)" d="M.908 15.44H2.51v-3.558h1.524v3.558h1.591v-4.874H2.51v-.302c0-.332.235-.536.606-.536h.918V8.412H2.85c-1.162 0-1.943.712-1.943 1.755v.4H0v1.316h.908z"/></svg><span class="way-w">Fiverr</span></a>
+<a class="way-mail" href="mailto:deckwright.studio@gmail.com" title="Email"><svg class="way-i" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mail-end" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="20"><stop offset="0" stop-color="#E9A21B"/><stop offset="1" stop-color="#CF7306"/></linearGradient></defs><path fill="url(#mail-end)" stroke="url(#mail-end)" stroke-width="1.7" stroke-linejoin="round" d="M3.4 4.5h17.2a1.4 1.4 0 0 1 1.4 1.4v12.2a1.4 1.4 0 0 1-1.4 1.4H3.4A1.4 1.4 0 0 1 2 18.1V5.9a1.4 1.4 0 0 1 1.4-1.4z"/><path fill="#A85B04" d="M1.3 5.6 12 15.4 22.7 5.6V5H1.3z"/><path fill="#F4B92A" d="M3.4 3.65h17.2c1 0 1.8.5 2.1 1.25L12 13.7 1.3 4.9c.3-.75 1.1-1.25 2.1-1.25z"/></svg><span class="way-w">deckwright.studio<wbr>@gmail.com</span></a></div>
 </section>
 </main>
-<footer>© 2026 Deckwright Studio. All rights reserved. The sample decks on this site, including their design and code, are examples of our work and may not be copied or reused without our written permission. The fonts in them keep their own open licenses.</footer>
+<footer>© 2026 Deckwright Studio. All rights reserved. The sample decks on this site, including their design and code, are examples of our work and may not be copied or reused without our written permission. The fonts in them keep their own open licenses. We count visits to this site with GoatCounter, which doesn't use cookies.</footer>
 </div>
 <script>
 document.addEventListener('click', function (event) {
@@ -439,7 +489,8 @@ document.addEventListener('copy', function (event) {
   var rich = cores.map(function (core) { return core.innerHTML; }).join('');
   breaks.forEach(function (mark) { mark.parentNode.removeChild(mark); });
   notes.forEach(function (note) {
-    note[0].appendChild(document.createTextNode(' (' + note[1] + ')'));
+    (note[0].querySelector('.way-w') || note[0]).appendChild(
+      document.createTextNode(' (' + note[1] + ')'));
   });
   var text = box.innerText.replace(/\n{3,}/g, '\n\n');
   document.body.removeChild(box);
@@ -478,6 +529,7 @@ document.addEventListener('copy', function (event) {
   function make(name) {
     var v = document.createElement('video');
     v.className = 'reel';
+    v.tabIndex = -1;
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
     v.setAttribute('aria-hidden', 'true');
     v.dataset.src = sized(ALPHA ? META.alpha : META.baked.replace('NAME', name));
@@ -842,6 +894,25 @@ document.addEventListener('copy', function (event) {
   video.addEventListener('canplaythrough', function () { load(other()); if (twin) { load(twin); } }, {once: true});
   go();
   mark(deckAt(0));
+  items.forEach(function (item) {
+    if (matchMedia('(hover: hover)').matches && item.matches(':hover')) {
+      held = true;
+      ask(item.getAttribute('data-deck'));
+    }
+  });
 })();</script>
+<script data-goatcounter="https://deckwright-studio.goatcounter.com/count" async src="count.js"></script>
+<script>
+document.addEventListener('click', function (event) {
+  var link = event.target.closest ? event.target.closest('a[href],button[data-video]') : null;
+  if (!link || !window.goatcounter || !window.goatcounter.count) { return; }
+  var href = link.getAttribute('data-video') || link.getAttribute('href'), name = '';
+  if (href.indexOf('decks/') === 0) { name = href.slice(6); }
+  else if (/^[a-z-]+[.](html|pdf)$/.test(href)) { name = href; }
+  else if (href.indexOf('mailto:') === 0) { name = 'email'; }
+  else if (/^https?:/.test(href)) { name = link.hostname.replace(/^www[.]/, ''); }
+  if (name) { window.goatcounter.count({path: 'click-' + name, title: name, event: true}); }
+});
+</script>
 </body>
 </html>
